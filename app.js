@@ -1,7 +1,7 @@
 (function(){
   // The backend (Spring Boot) runs separately from this frontend.
   // Change this if you deploy the backend somewhere other than localhost:8080.
-  const API_BASE = 'http://localhost:8080';
+  const API_BASE = 'https://qmax-backend-2hyw.onrender.com';
 
   const TOKEN_KEY = 'qmax_token';
 
