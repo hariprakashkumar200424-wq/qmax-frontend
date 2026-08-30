@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qmax Systems — Task Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================= AUTH SCREEN ================= -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="mark"><span>Q</span></div>
+      <h1 class="display">QMAX SYSTEMS</h1>
+      <div class="tag">Task Console Access</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login">Log In</button>
+      <button class="tab-btn" data-tab="signup">Sign Up</button>
+    </div>
+
+    <form id="login-form" class="auth-form active">
+      <div class="field">
+        <label for="login-username">Username</label>
+        <input id="login-username" type="text" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="auth-error" id="login-error"></div>
+      <button type="submit" class="submit-btn">Access Console</button>
+    </form>
+
+    <form id="signup-form" class="auth-form">
+      <div class="field">
+        <label for="signup-name">Full Name</label>
+        <input id="signup-name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="signup-username">Username</label>
+        <input id="signup-username" type="text" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="signup-password">Password</label>
+        <input id="signup-password" type="password" autocomplete="new-password" required>
+      </div>
+      <div class="field">
+        <label for="signup-confirm">Confirm Password</label>
+        <input id="signup-confirm" type="password" autocomplete="new-password" required>
+      </div>
+      <div class="auth-error" id="signup-error"></div>
+      <button type="submit" class="submit-btn">Create Account</button>
+    </form>
+
+    <div class="auth-footnote">
+      Connected to the Qmax backend — accounts and tasks are stored in a real database with hashed passwords.
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP SCREEN ================= -->
+<div id="app-screen">
+  <div class="topbar">
+    <div class="brand-lockup">
+      <span>QMAX SYSTEMS</span><span class="sep">//</span><span style="color:var(--text-dim); font-weight:400;">Task Console</span>
+    </div>
+    <div class="who">
+      <span><span class="dot"></span> Signed in as <strong id="who-name"></strong></span>
+      <button id="logout-btn">Log Out</button>
+    </div>
+  </div>
+
+  <div class="console-wrap">
+    <div class="console-head">
+      <h2 class="display">Active Tasks</h2>
+      <div class="status-line"><span class="dot"></span> Console synced</div>
+    </div>
+
+    <div class="add-panel">
+      <input id="task-input" type="text" placeholder="Describe the task..." maxlength="280">
+      <button id="add-task-btn">Add Task</button>
+    </div>
+
+    <div class="col-heads">
+      <span class="c-status">Status</span>
+      <span class="c-task">Task</span>
+    </div>
+
+    <ul id="task-list"></ul>
+
+    <div class="console-footer">
+      <span id="tally">No tasks logged.</span>
+      <span id="user-tag"></span>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
